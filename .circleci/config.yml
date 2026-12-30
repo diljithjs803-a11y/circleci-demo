@@ -8,6 +8,15 @@ jobs:
 
     steps:
       - checkout
+
+      - run:
+          name: Check Python Version
+          command: python --version
+
+      - run:
+          name: Build Validation
+          command: python -m compileall -q calculator.py test_calculator.py
+
       - run:
           name: Run Calculator Tests
           command: python -m unittest -v
@@ -16,3 +25,4 @@ workflows:
   calculator-workflow:
     jobs:
       - build-and-test
+
